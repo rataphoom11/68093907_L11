@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+<title>หน้าแรกของเว็บไซต์</title>
+{% endblock %}
+
+{% block content %}
+<style>
+    /* สไตล์สำหรับส่วนหัวข้อ */
+    .gallery-section {
+        max-width: 1000px;
+        margin: 50px auto;
+        text-align: center;
+        font-family: 'Sarabun', sans-serif; /* แนะนำให้ใช้ font ภาษาไทย */
+    }
+
+    .gallery-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .gallery-subtitle {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 30px;
+        max-width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.5;
+    }
+
+    /* สไตล์การจัดวางรูปภาพ 3x3 */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* แบ่งเป็น 3 คอลัมน์เท่าๆ กัน */
+        gap: 15px; /* ระยะห่างระหว่างรูป */
+        padding: 10px;
+    }
+
+    .gallery-item {
+        width: 100%;
+        aspect-ratio: 16 / 10; /* ควบคุมสัดส่วนรูปภาพให้เท่ากันทุกรูป */
+        overflow: hidden;
+        border-radius: 10px; /* ขอบมนตามภาพตัวอย่าง */
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* ตัดรูปให้พอดีกรอบโดยไม่เสียสัดส่วน */
+        display: block;
+    }
+
+    /* ปรับแต่งให้รองรับมือถือ (เหลือแถวละ 1 หรือ 2 รูป) */
+    @media (max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<div class="gallery-section">
+    <h1 class="gallery-title">ภาพกิจกรรม</h1>
+    <p class="gallery-subtitle">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Delectus, minus. 
+        Corporis odio sit aliquam ex beatae a eveniet! Pariatur, ducimus?
+    </p>
+
+    <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://picsum.photos/id/1/500/300" alt="1"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/10/500/300" alt="2"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/20/500/300" alt="3"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/30/500/300" alt="4"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/40/500/300" alt="5"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/50/500/300" alt="6"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/60/500/300" alt="7"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/70/500/300" alt="8"></div>
+            <div class="gallery-item"><img src="https://picsum.photos/id/80/500/300" alt="9"></div>
+        </div>
+</div>
+{% endblock %}

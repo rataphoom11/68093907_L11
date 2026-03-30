@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>หน้าแรกของเว็บไซต์</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* container */
+.table-container {
+    width: 90%;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* table */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* header */
+.custom-table thead {
+    border-bottom: 2px solid #ddd;
+    background: #f8f9fa;
+}
+
+.custom-table th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+}
+
+/* body */
+.custom-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+/* hover */
+.custom-table tbody tr:hover {
+    background: #f5f6fa;
+}
+
+/* ปุ่ม */
+.btn {
+    padding: 5px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* แก้ไข */
+.btn-edit {
+    background: #fbc531;
+    color: #000;
+}
+
+/* ลบ */
+.btn-delete {
+    background: #e84118;
+    color: #fff;
+}
+
+/* spacing ปุ่ม */
+td a {
+    margin: 0 3px;
+}
+</style>
+
+<div class="table-container">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>รหัสประชากร</th>
+                <th>ชื่อประชากร</th>
+                <th>อายุ</th>
+                <th>วันที่เพิ่มข้อมูล</th>
+                <th>แก้ไข</th>
+                <th>ลบ</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in all_person %}
+            <tr>
+                <td>{{person.id}}</td>
+                <td>{{person.name}}</td>
+                <td>{{person.age}}</td>
+                <td>{{person.date}}</td>
+                <td>
+                    <a href="#" class="btn btn-edit">แก้ไข</a>
+                </td>
+                <td>
+                    <a href="#" class="btn btn-delete">ลบ</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
